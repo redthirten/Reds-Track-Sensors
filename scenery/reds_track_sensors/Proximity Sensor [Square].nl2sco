@@ -40,7 +40,7 @@
     </scriptparameter>
     <scriptparameter>
       <type>specialtrack</type>
-      <id>special_track</id>
+      <id>special_track_attach</id>
       <description>Which special track this should animate/move with. &lt;None&gt; will disable.</description>
       <label>Special Track to Move With:</label>
     </scriptparameter>

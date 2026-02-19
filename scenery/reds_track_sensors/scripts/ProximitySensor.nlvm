@@ -31,7 +31,7 @@ public class ProximitySensor extends Script implements TrackTriggerListener{
 	private SceneObjectElement light;
 	private TrackTrigger sensorTrigger;
 	
-	private SpecialTrackModule specialTrackLogic;
+	private SpecialTrackModule specialTrackModule;
 	
 	private bool lightDisabled = false;
 	
@@ -147,8 +147,8 @@ public class ProximitySensor extends Script implements TrackTriggerListener{
 		}
 		
 		// If set to attach to special track, set up the logic object for it
-		if (sco.getSpecialTrackParameter("special_track") != null){
-			specialTrackLogic = new SpecialTrackModule(sco);
+		if (sco.getSpecialTrackParameter("special_track_attach") != null){
+			specialTrackModule = new SpecialTrackModule(sco);
 		}
 		
 		// Hide mount or flip mount orientation if specified
@@ -307,8 +307,8 @@ public class ProximitySensor extends Script implements TrackTriggerListener{
 	}
 	
 	public void onNextFrame(float tick){
-		if (specialTrackLogic != null){ // If set to attach to special track, set translation of SCO
-			specialTrackLogic.setTranslation();
+		if (specialTrackModule != null){ // If set to attach to special track, set translation of SCO
+			specialTrackModule.updateMatrix();
 		}
 	}
 }
