@@ -20,7 +20,7 @@ public class SensorMount extends Script{
 	private static final float TRACK_SEARCH_DIST = 5.f;			// Minimum distance (meters) the mount needs to be near the track to snap
 	private static final int[] INVERTED_COASTERS = {2, 4, 14, 15, 16, 23};	// All inverted coaster IDs in NL2, as of this file's creation date
 	
-	private SpecialTrackModule specialTrackLogic;
+	private SpecialTrackModule specialTrackModule;
 	
 	public bool onInit(){ // On initialization of Play simulation
 		// Get and assign local sco
@@ -68,8 +68,8 @@ public class SensorMount extends Script{
 		}
 		
 		// If set to attach to special track, set up the logic object for it
-		if (sco.getSpecialTrackParameter("special_track") != null){
-			specialTrackLogic = new SpecialTrackModule(sco);
+		if (sco.getSpecialTrackParameter("special_track_attach") != null){
+			specialTrackModule = new SpecialTrackModule(sco);
 		}
 		return true;
 	}
@@ -93,8 +93,8 @@ public class SensorMount extends Script{
     }
 	
 	public void onNextFrame(float tick){
-		if (specialTrackLogic != null){ // If set to attach to special track, set translation of SCO
-			specialTrackLogic.setTranslation();
+		if (specialTrackModule != null){ // If set to attach to special track, set translation of SCO
+			specialTrackModule.updateMatrix();
 		}
 	}
 }
